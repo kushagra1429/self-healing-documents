@@ -132,7 +132,25 @@ def propose_default_value_repairs(repo: Path, base: str, head: str, findings):
         if new_line != old_line:
             repairs.append(Repair(finding.documentation_file, finding.symbol, old_text, new_text,
                                   index + 1, old_line, new_line))
-    return repairs
+    # Deduplicate identical repairs and reject conflicting proposals.
+    unique_repairs = {}
+
+    for repair in repairs:
+        key = (
+            repair.documentation_file,
+            repair.line_number,
+        )
+
+        if key in unique_repairs:
+            if unique_repairs[key] != repair:
+                raise ValueError(
+                    f"Conflicting repairs for {key}"
+                )
+            continue
+
+        unique_repairs[key] = repair
+
+    return list(unique_repairs.values())
 
 def _find_signature(source: str, symbol: str):
     # Current Phase 1 supports public module-level functions only for auto-repair.
