@@ -1,34 +1,38 @@
-name: Documentation Review
+name: Self-Healing Documentation Review
+
 on:
   pull_request:
     branches: [main]
-    types: [opened, synchronize, reopened, ready_for_review]
+    types:
+      - opened
+      - synchronize
+      - reopened
+      - ready_for_review
+
 permissions:
   contents: write
   pull-requests: write
+
 jobs:
   documentation-review:
-    name: Documentation review
     runs-on: ubuntu-latest
+
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout PR code
+        uses: actions/checkout@v4
         with:
           fetch-depth: 0
           ref: ${{ github.event.pull_request.head.sha }}
+
       - name: Run Self-Healing Docs
-        uses: YOUR_GITHUB_USERNAME/self-heal-documents@main
+        uses: kushagra1429/self-healing-documents@main
         with:
           base: ${{ github.event.pull_request.base.sha }}
           head: ${{ github.event.pull_request.head.sha }}
-          docs: "README.md docs"
-          report: "self-healing-docs-report.json"
+          docs: README.md
           repair-mode: ${{ github.event.pull_request.head.repo.full_name == github.repository && 'auto_pr' || 'report' }}
+          github-repository: ${{ github.repository }}
+          github-run-id: ${{ github.run_id }}
           github-base-branch: ${{ github.event.pull_request.head.ref }}
           github-pr-number: ${{ github.event.pull_request.number }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: documentation-drift-report
-          path: self-healing-docs-report.json
-          if-no-files-found: ignore
