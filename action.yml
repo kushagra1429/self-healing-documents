@@ -55,6 +55,8 @@ inputs:
 runs:
   using: docker
   image: Dockerfile
+  env:
+    GH_TOKEN: ${{ inputs.github-token }}
   args:
     - --repo
     - /github/workspace

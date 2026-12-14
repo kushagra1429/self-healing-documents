@@ -28,9 +28,19 @@ def main():
         repairs = []
         pr = None
         if a.repair_mode == "auto_pr":
-            token = os.getenv("INPUT_GITHUB_TOKEN") or os.getenv("GH_TOKEN") or os.getenv("GITHUB_TOKEN")
+            token = token = (
+                os.getenv("INPUT_GITHUB-TOKEN")
+                or os.getenv("INPUT_GITHUB_TOKEN")
+                or os.getenv("GH_TOKEN")
+                or os.getenv("GITHUB_TOKEN")
+            )
             if not token:
-                raise ValueError("auto_pr mode requires GH_TOKEN or GITHUB_TOKEN")
+                raise ValueError(
+                    "auto_pr mode requires a GitHub token. "
+                    "Pass github-token to the action."
+                )
+            # if not token:
+            #     raise ValueError("auto_pr mode requires GH_TOKEN or GITHUB_TOKEN")
             if not a.github_repository or not a.github_base_branch:
                 raise ValueError("auto_pr mode requires repository and PR head branch context")
             repairs = propose_default_value_repairs(repo, a.base, a.head, findings)
