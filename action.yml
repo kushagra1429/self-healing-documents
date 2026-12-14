@@ -1,0 +1,58 @@
+name: Self-Healing Documentation
+description: Detect potentially affected Markdown sections and optionally create conservative documentation repair PRs
+inputs:
+  base:
+    description: Base commit SHA
+    required: true
+  head:
+    description: Head commit SHA
+    required: false
+    default: HEAD
+  docs:
+    description: Markdown paths
+    required: false
+    default: "README.md docs"
+  report:
+    description: Report path
+    required: false
+    default: self-healing-docs-report.json
+  repair-mode:
+    description: "report (default) or auto_pr (conservative string-default repairs)"
+    required: false
+    default: report
+  github-token:
+    description: GitHub token with contents:write and pull-requests:write permissions
+    required: false
+    default: ""
+  github-base-branch:
+    description: "Branch containing the application PR changes; required for auto_pr"
+    required: false
+    default: ""
+  github-pr-number:
+    description: "Number of the original application pull request; enables a repair notice comment"
+    required: false
+    default: ""
+runs:
+  using: docker
+  image: Dockerfile
+  args:
+    - --repo
+    - /github/workspace
+    - --base
+    - ${{ inputs.base }}
+    - --head
+    - ${{ inputs.head }}
+    - --docs
+    - ${{ inputs.docs }}
+    - --output
+    - ${{ inputs.report }}
+    - --repair-mode
+    - ${{ inputs.repair-mode }}
+    - --github-repository
+    - ${{ github.repository }}
+    - --github-base-branch
+    - ${{ inputs.github-base-branch }}
+    - --github-run-id
+    - ${{ github.run_id }}
+    - --github-pr-number
+    - ${{ inputs.github-pr-number }}
