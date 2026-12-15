@@ -17,8 +17,6 @@ The recording demonstrates **cross-repository usage**: a separate consumer repos
 
 The demo is an example of a supported deterministic repair—not a claim that all Python changes or arbitrary documentation can be fixed automatically.
 
-> **Video setup:** Add your recording at `assets/self-healing-docs-demo.mp4` (exact path and capitalization). The link above works once the file is committed to the repository. Standard README Markdown links to the MP4; inline video playback is not guaranteed on GitHub. For a large recording, consider compressing it or using a GitHub-hosted video attachment instead of adding a large binary to Git history.
-
 ## How it works
 
 ```text
