@@ -10,7 +10,8 @@ The repair PR targets the **original feature branch**, not `main`. The original 
 
 ## 🎥 Working demo
 
-**[▶ Watch the end-to-end demo](assets/demonstration.mp4)**
+**[▶ Watch the end-to-end demo]**
+https://github.com/user-attachments/assets/8e81f61b-8fd7-4c5f-bc80-dcda65a49a04
 
 The recording demonstrates **cross-repository usage**: a separate consumer repository calls the reusable GitHub Action hosted in this repository using `uses: kushagra1429/self-healing-documents@main`. On a pull request in the consumer repository, the action identifies a supported Python-to-Markdown documentation mismatch, proposes a conservative edit, opens a **separate repair PR targeting the original feature branch**, and comments on the original PR with a link to the repair.
 
