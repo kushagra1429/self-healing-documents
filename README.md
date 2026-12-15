@@ -8,13 +8,15 @@ The repair PR targets the **original feature branch**, not `main`. The original 
 
 > **Current scope:** Deterministic analysis and rule-based repair. This project does **not** currently use an LLM, verify arbitrary documentation claims, or automatically merge changes.
 
-## Demo
+## 🎥 Working demo
 
-Add your screen recording or demo GIF here to show the end-to-end flow: a Python default changes, the documentation becomes outdated, the action proposes a fix, and the developer reviews the repair PR.
+**[▶ Watch the end-to-end demo](assets/demonstration.mp4)**
 
-<!-- Example once a demo asset is committed:
-![Self-Healing Documentation demo](assets/demo.gif)
--->
+The recording demonstrates **cross-repository usage**: a separate consumer repository calls the reusable GitHub Action hosted in this repository using `uses: kushagra1429/self-healing-documents@main`. On a pull request in the consumer repository, the action identifies a supported Python-to-Markdown documentation mismatch, proposes a conservative edit, opens a **separate repair PR targeting the original feature branch**, and comments on the original PR with a link to the repair.
+
+The demo is an example of a supported deterministic repair—not a claim that all Python changes or arbitrary documentation can be fixed automatically.
+
+> **Video setup:** Add your recording at `assets/self-healing-docs-demo.mp4` (exact path and capitalization). The link above works once the file is committed to the repository. Standard README Markdown links to the MP4; inline video playback is not guaranteed on GitHub. For a large recording, consider compressing it or using a GitHub-hosted video attachment instead of adding a large binary to Git history.
 
 ## How it works
 
